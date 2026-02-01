@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student ID Capture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-layer" aria-hidden="true"></div>
+    <main class="shell">
+      <section class="camera-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Live capture</p>
+          <h1>Align the card inside the frame</h1>
+          <p class="helper">The system grabs a still automatically once the ID is steady.</p>
+        </div>
+        <div class="video-wrapper">
+          <video id="cameraFeed" autoplay playsinline muted></video>
+          <div class="card-frame" aria-hidden="true">
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+            <div class="frame-glow"></div>
+          </div>
+          <div class="scan-note" id="scanStatus">Initializing camera...</div>
+          <div class="loading-bar" aria-hidden="true">
+            <span class="loading-progress" id="progressBar"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="forceScan" class="ghost">Scan again</button>
+        </div>
+      </section>
+
+      <section class="details-panel">
+        <div class="panel-header">
+          <p class="eyebrow">Student detail</p>
+          <h2>Extracted data</h2>
+          <p class="helper">The text reader focuses on the ID block inside the frame.</p>
+        </div>
+        <div class="detail-card">
+          <span class="label">Student name</span>
+          <p class="value" id="studentName">Awaiting scan</p>
+        </div>
+        <div class="detail-card">
+          <span class="label">Student ID</span>
+          <p class="value" id="studentId">Awaiting scan</p>
+        </div>
+        <div class="preview-card">
+          <span class="label">Captured card</span>
+          <div class="preview-frame">
+            <img id="capturedImage" alt="Captured ID preview" />
+            <p class="placeholder" id="previewPlaceholder">No capture yet</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
